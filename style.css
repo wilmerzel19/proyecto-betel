@@ -228,16 +228,16 @@ footer {
 }
 
 
-/* ==== FORMULARIO DE EQUIPOS ==== */
+/* ==== FORMULARIO DE EQUIPOS ACTUALIZADO ==== */
 .form-equipos {
   display: flex;
+  flex-direction: column;
   gap: 10px;
   margin-top: 20px;
   margin-bottom: 20px;
 }
 
-.form-equipos input {
-  flex: 1;
+.form-equipos input[type="text"] {
   padding: 10px;
   border: none;
   border-radius: 8px;
@@ -245,24 +245,29 @@ footer {
   outline: none;
 }
 
-.form-equipos button {
-  background: #22c55e;
-  color: #fff;
+.color-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-picker label {
+  font-weight: bold;
+}
+
+.color-picker input[type="color"] {
+  width: 50px;
+  height: 40px;
   border: none;
-  padding: 10px 20px;
-  font-size: 1rem;
-  border-radius: 8px;
+  background: transparent;
   cursor: pointer;
-  transition: 0.3s;
 }
 
-.form-equipos button:hover {
-  background: #16a34a;
-}
-
-#listaEquipos {
-  list-style: none;
-  margin-top: 10px;
+#previewColor {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #fff;
 }
 
 #listaEquipos li {
@@ -275,17 +280,15 @@ footer {
   align-items: center;
 }
 
-#listaEquipos li button {
-  background: #ef4444;
-  color: #fff;
-  border: none;
-  padding: 5px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.9rem;
+#listaEquipos li .info {
+  display: flex;
+  flex-direction: column;
 }
 
-#listaEquipos li button:hover {
-  background: #dc2626;
+#listaEquipos li .color-tag {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-top: 5px;
+  border: 1px solid #fff;
 }
-

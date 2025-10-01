@@ -20,18 +20,27 @@
   </header>
 
   <main>
-   <!-- 📊 SECCIÓN: EQUIPOS -->
+  <!-- 📊 SECCIÓN: EQUIPOS -->
 <section id="equipos" class="seccion activa">
   <h2>🏅 Equipos</h2>
   <p>Agrega equipos y se guardarán en tu dispositivo sin necesidad de internet.</p>
 
   <div class="form-equipos">
     <input type="text" id="nombreEquipo" placeholder="Nombre del equipo" />
+    <input type="text" id="descripcionEquipo" placeholder="Descripción del equipo" />
+    
+    <div class="color-picker">
+      <label for="colorEquipo">🎨 Color:</label>
+      <input type="color" id="colorEquipo" value="#3498db" />
+      <span id="previewColor"></span>
+    </div>
+
     <button onclick="agregarEquipo()">➕ Agregar equipo</button>
   </div>
 
   <ul id="listaEquipos"></ul>
 </section>
+
 
 
     <!-- 📋 SECCIÓN: ACTIVIDADES -->

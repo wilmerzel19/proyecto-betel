@@ -59,12 +59,25 @@ function cerrarSesion() {
 window.addEventListener("DOMContentLoaded", () => {
   if (window.location.pathname.includes("home.html")) {
     mostrarEquipos();
+
+    // Actualizar vista previa del color
+    const colorInput = document.getElementById("colorEquipo");
+    const preview = document.getElementById("previewColor");
+    if (colorInput && preview) {
+      preview.style.background = colorInput.value;
+      colorInput.addEventListener("input", () => {
+        preview.style.background = colorInput.value;
+      });
+    }
   }
 });
 
 // ➕ Agregar nuevo equipo
 function agregarEquipo() {
   const nombre = document.getElementById("nombreEquipo").value.trim();
+  const descripcion = document.getElementById("descripcionEquipo").value.trim();
+  const color = document.getElementById("colorEquipo").value;
+
   if (nombre === "") {
     alert("⚠️ Escribe un nombre para el equipo");
     return;
@@ -72,22 +85,28 @@ function agregarEquipo() {
 
   let equipos = JSON.parse(localStorage.getItem("equipos")) || [];
 
-  // Evitar equipos duplicados
-  if (equipos.includes(nombre)) {
+  // Evitar equipos duplicados por nombre
+  if (equipos.some(e => e.nombre === nombre)) {
     alert("⚠️ Este equipo ya existe");
     return;
   }
 
-  equipos.push(nombre);
+  equipos.push({ nombre, descripcion, color, puntos: 0 });
   localStorage.setItem("equipos", JSON.stringify(equipos));
+
+  // Limpiar campos
   document.getElementById("nombreEquipo").value = "";
+  document.getElementById("descripcionEquipo").value = "";
+  document.getElementById("colorEquipo").value = "#3498db";
+  document.getElementById("previewColor").style.background = "#3498db";
+
   mostrarEquipos();
 }
 
 // 📋 Mostrar equipos en la lista
 function mostrarEquipos() {
   const lista = document.getElementById("listaEquipos");
-  if (!lista) return; // evita errores si no estamos en home.html
+  if (!lista) return;
 
   lista.innerHTML = "";
   let equipos = JSON.parse(localStorage.getItem("equipos")) || [];
@@ -97,10 +116,14 @@ function mostrarEquipos() {
     return;
   }
 
-  equipos.forEach((nombre, index) => {
+  equipos.forEach((equipo, index) => {
     const li = document.createElement("li");
     li.innerHTML = `
-      ${nombre}
+      <div class="info">
+        <strong>${equipo.nombre}</strong>
+        <small>${equipo.descripcion || "Sin descripción"}</small>
+        <div class="color-tag" style="background:${equipo.color};"></div>
+      </div>
       <button onclick="eliminarEquipo(${index})">🗑️ Eliminar</button>
     `;
     lista.appendChild(li);
@@ -114,3 +137,4 @@ function eliminarEquipo(index) {
   localStorage.setItem("equipos", JSON.stringify(equipos));
   mostrarEquipos();
 }
+
