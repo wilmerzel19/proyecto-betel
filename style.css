@@ -1,0 +1,291 @@
+/* ==== ESTILOS GENERALES ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  text-align: center;
+}
+
+header {
+  padding: 40px 20px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.1rem;
+}
+
+/* ==== CONTENEDOR DEL LOGIN ==== */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 40px 30px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  text-align: center;
+}
+
+.login-container input:focus {
+  background: #f3f4f6;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.2rem;
+  background: #fff;
+  color: #4f46e5;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-container button:hover {
+  background: #e0e7ff;
+  transform: scale(1.03);
+}
+
+#mensaje {
+  margin-top: 15px;
+  font-size: 1rem;
+}
+
+/* ==== FOOTER ==== */
+footer {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+}
+
+/* ==== ANIMACIONES ==== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 500px) {
+  h1 {
+    font-size: 2rem;
+  }
+  .login-container {
+    padding: 30px 20px;
+  }
+
+  .info-app {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+
+.info-app h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.info-app p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.info-app button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.info-app button:hover {
+  background: #dc2626;
+}
+
+}
+@media (max-width: 350px) {
+  .login-container {
+    padding: 20px 15px;
+  }
+
+  .login-container input,
+  .login-container button {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+  
+}
+
+/* ==== MENU DE NAVEGACIÓN ==== */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.menu button {
+  background: #fff;
+  color: #4f46e5;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu button:hover {
+  background: #e0e7ff;
+  transform: scale(1.05);
+}
+
+.menu .logout {
+  background: #ef4444;
+  color: #fff;
+}
+
+.menu .logout:hover {
+  background: #dc2626;
+}
+
+/* ==== SECCIONES ==== */
+.seccion {
+  display: none;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  margin: 30px auto;
+  max-width: 600px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  text-align: left;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.seccion h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.seccion p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.seccion.activa {
+  display: block;
+}
+
+
+/* ==== FORMULARIO DE EQUIPOS ==== */
+.form-equipos {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.form-equipos input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.form-equipos button {
+  background: #22c55e;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-equipos button:hover {
+  background: #16a34a;
+}
+
+#listaEquipos {
+  list-style: none;
+  margin-top: 10px;
+}
+
+#listaEquipos li {
+  background: rgba(255, 255, 255, 0.15);
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#listaEquipos li button {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#listaEquipos li button:hover {
+  background: #dc2626;
+}
+

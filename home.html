@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio - Mi App Offline</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🏡 Bienvenido a Mi App Offline</h1>
+    <nav class="menu">
+      <button onclick="mostrarSeccion('equipos')">🏅 Equipos</button>
+      <button onclick="mostrarSeccion('actividades')">📋 Actividades</button>
+      <button onclick="mostrarSeccion('puntuacion')">🏆 Puntuación</button>
+      <button onclick="mostrarSeccion('deduccion')">➖ Deducción de puntos</button>
+      <button onclick="mostrarSeccion('sumar')">➕ Sumar puntos</button>
+      <button class="logout" onclick="cerrarSesion()">🚪 Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main>
+   <!-- 📊 SECCIÓN: EQUIPOS -->
+<section id="equipos" class="seccion activa">
+  <h2>🏅 Equipos</h2>
+  <p>Agrega equipos y se guardarán en tu dispositivo sin necesidad de internet.</p>
+
+  <div class="form-equipos">
+    <input type="text" id="nombreEquipo" placeholder="Nombre del equipo" />
+    <button onclick="agregarEquipo()">➕ Agregar equipo</button>
+  </div>
+
+  <ul id="listaEquipos"></ul>
+</section>
+
+
+    <!-- 📋 SECCIÓN: ACTIVIDADES -->
+    <section id="actividades" class="seccion">
+      <h2>📋 Actividades</h2>
+      <p>En esta sección puedes agregar y gestionar las actividades del evento.</p>
+    </section>
+
+    <!-- 🏆 SECCIÓN: PUNTUACIÓN -->
+    <section id="puntuacion" class="seccion">
+      <h2>🏆 Puntuación</h2>
+      <p>Aquí se mostrará la tabla de puntos acumulados por cada equipo.</p>
+    </section>
+
+    <!-- ➖ SECCIÓN: DEDUCCIÓN -->
+    <section id="deduccion" class="seccion">
+      <h2>➖ Deducción de puntos</h2>
+      <p>Quita puntos a los equipos por infracciones o faltas.</p>
+    </section>
+
+    <!-- ➕ SECCIÓN: SUMAR PUNTOS -->
+    <section id="sumar" class="seccion">
+      <h2>➕ Sumar puntos</h2>
+      <p>Añade puntos a los equipos por actividades completadas.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 - Mi App Offline</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
